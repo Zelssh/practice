@@ -1,0 +1,49 @@
+name: Practice
+main: com.practice.PracticePlugin
+version: 1.0.0
+author: TuServidor
+description: Practice PvP - Unranked, Ranked (ELO), Party, TeamFights HCF (Diamond, Bard, Rogue, Archer)
+commands:
+  practice:
+    description: Comandos de administracion del Practice
+    aliases: [prac]
+  party:
+    description: Sistema de parties
+    aliases: [p]
+  kit:
+    description: Crear y editar kits
+  arena:
+    description: Crear y editar arenas
+  queue:
+    description: Entrar a una cola por comando
+  leave:
+    description: Salir de la cola / espectador
+  spectate:
+    description: Espectar un match
+    aliases: [spec]
+  elo:
+    description: Ver tu ELO
+  kiteditor:
+    description: Guardar / resetear / salir del editor de kits
+    aliases: [ke]
+  staff:
+    description: Modo staff (vanish, freeze)
+  vanish:
+    description: Activa/desactiva vanish
+  freeze:
+    description: Congela / descongela a un jugador
+  schat:
+    description: Chat de staff
+    aliases: [sc]
+  quitmobs:
+    description: "/quitmobs on = sin mobs, /quitmobs off = mobs normales"
+permissions:
+  practice.admin:
+    description: Acceso a /practice, /kit y /arena
+    default: op
+  staff.use:
+    description: Modo staff, vanish, freeze y staff chat (los OPs siempre pueden)
+    default: op
+  practice.build:
+    description: Permite construir en modo creativo
+    default: op

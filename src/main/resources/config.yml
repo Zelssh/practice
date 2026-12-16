@@ -1,0 +1,263 @@
+# =====================================================================
+#  PRACTICE - config.yml
+#  Compatible con Spigot/PaperSpigot 1.7.10 y 1.8.x
+#  Colores con '&'. Recarga con /practice reload
+# =====================================================================
+
+# Estos valores se usan como placeholders (%server% y %ip%) en el scoreboard
+server-name: "MyServer"
+server-ip: "play.myserver.net"
+
+# Prefijo de los mensajes del plugin
+prefix: "&8[&6Practice&8] &7"
+
+# Se guarda solo con /practice setlobby
+lobby: ""
+
+elo:
+  start: 1000
+  k-factor: 32
+
+ranked:
+  # Diferencia de ELO inicial permitida al buscar rival
+  elo-range: 100
+  # Cada 5 segundos en cola el rango se amplia en esta cantidad
+  range-expand-per-5s: 50
+  max-range: 600
+
+match:
+  countdown: 5            # segundos antes de empezar
+  end-delay-ticks: 80     # tiempo en la arena despues de terminar (20 ticks = 1s)
+  clear-radius: 120       # radio (bloques) alrededor de la arena donde se borran items/flechas al terminar
+
+# Cooldown de ender pearl en segundos (0 = desactivado)
+ender-pearl-cooldown: 16
+
+party:
+  max-size: 50
+  invite-expire-seconds: 60
+  challenge-expire-seconds: 60
+
+# Mensajes de entrar/salir
+hide-join-quit-messages: true
+
+# Version interna del config (no tocar)
+config-version: 4
+
+# Tiempo (ms) que se ignoran los clicks a los items de la hotbar justo despues de que cambian
+# (evita salir de la party sin querer al terminar un match mientras se seguia clickeando)
+item-click-delay-ms: 1000
+
+# ---------------------------------------------------------------------
+#  Items del lobby / party / cola / espectador
+#  action: UNRANKED | RANKED | EDITOR | PARTY | PARTY_2V2 | PARTY_TEAMFIGHT | PARTY_CLASSES
+#          PARTY_INFO | PARTY_LEAVE | LEAVE_QUEUE | LEAVE_SPECTATE
+# ---------------------------------------------------------------------
+items:
+  # Lobby normal (sin party)
+  lobby:
+    unranked:
+      slot: 0
+      material: IRON_SWORD
+      name: "&aUnranked Queue &7(Click derecho)"
+      action: UNRANKED
+    ranked:
+      slot: 1
+      material: DIAMOND_SWORD
+      name: "&bRanked Queue &7(Click derecho)"
+      action: RANKED
+    editor:
+      slot: 8
+      material: BOOK
+      name: "&eEditar Kits &7(Click derecho)"
+      action: EDITOR
+    party:
+      slot: 4
+      material: NAME_TAG
+      name: "&dCrear Party &7(Click derecho)"
+      action: PARTY
+  # Lider de una party
+  party-leader:
+    duo:
+      slot: 0
+      material: GOLD_SWORD
+      name: "&a2v2 &7(Click derecho)"
+      action: PARTY_2V2
+    teamfight:
+      slot: 1
+      material: DIAMOND_SWORD
+      name: "&cTeamFight &7(Click derecho)"
+      action: PARTY_TEAMFIGHT
+    classes:
+      slot: 2
+      material: GOLD_CHESTPLATE
+      name: "&6TeamFight Kits &7(Click derecho)"
+      action: PARTY_CLASSES
+    leave:
+      slot: 8
+      material: BED
+      name: "&cSalir de la party &7(Click derecho)"
+      action: PARTY_LEAVE
+  # Miembro de una party (no lider)
+  party-member:
+    info:
+      slot: 4
+      material: NAME_TAG
+      name: "&dInfo de la party &7(Click derecho)"
+      action: PARTY_INFO
+    leave:
+      slot: 8
+      material: BED
+      name: "&cSalir de la party &7(Click derecho)"
+      action: PARTY_LEAVE
+  # Modo staff (/staff). El item de Vanish cambia segun el estado (ver 'staff.vanish-on/off')
+  staff:
+    freeze:
+      slot: 0
+      material: PACKED_ICE
+      name: "&bFreeze &7(Click derecho a un jugador)"
+      action: FREEZE
+    vanish:
+      slot: 1
+      material: INK_SACK
+      data: 10
+      name: "&aVanish"
+      action: VANISH
+    exit:
+      slot: 8
+      material: REDSTONE
+      name: "&cSalir del modo staff"
+      action: STAFF_EXIT
+  queue:
+    leave:
+      slot: 8
+      material: REDSTONE
+      name: "&cSalir de la cola"
+      action: LEAVE_QUEUE
+  spectate:
+    leave:
+      slot: 8
+      material: REDSTONE
+      name: "&cVolver al lobby"
+      action: LEAVE_SPECTATE
+
+menu:
+  unranked-title: "&aUnranked - Elegi un kit"
+  ranked-title: "&bRanked - Elegi un kit"
+  duo-title: "&a2v2 - Elegi un kit"
+  editor-title: "&eEditar - Elegi un kit"
+  map-title: "&cTeamFight - Elegi el mapa"
+  class-title: "&6TeamFight Kits"
+
+boxing:
+  hits: 100            # golpes necesarios para ganar en Boxing
+
+sumo:
+  fall-depth: 6.0      # bloques por debajo del spawn a partir de los cuales se pierde
+
+# ---------------------------------------------------------------------
+#  CLASES HCF (se detectan por la armadura que lleva puesta el jugador)
+#  Efectos: nombre de PotionEffectType (SPEED, DAMAGE_RESISTANCE,
+#  REGENERATION, INCREASE_DAMAGE, JUMP, FIRE_RESISTANCE, WITHER, SLOW...)
+#  level: 1 = nivel I, 2 = nivel II, etc.
+#  target (click-items): TEAM | ENEMY | SELF
+# ---------------------------------------------------------------------
+classes:
+  diamond:
+    armor: DIAMOND
+
+  bard:
+    armor: GOLD
+    range: 20
+    hold-duration: 6        # segundos que dura el efecto pasivo de "mantener item"
+    shared-cooldown: 0      # 0 = cada efecto tiene su propio cooldown (ver 'cooldown' de cada item). Si pones un numero, es compartido
+    energy:
+      max: 100
+      regen: 1.0            # energia por segundo
+    passive:
+      - "SPEED:2"
+      - "DAMAGE_RESISTANCE:1"
+      - "REGENERATION:1"
+    hold-items:
+      SUGAR:        {effect: SPEED, level: 2}
+      IRON_INGOT:   {effect: DAMAGE_RESISTANCE, level: 1}
+      GHAST_TEAR:   {effect: REGENERATION, level: 1}
+      BLAZE_POWDER: {effect: INCREASE_DAMAGE, level: 1}
+      FEATHER:      {effect: JUMP, level: 2}
+      MAGMA_CREAM:  {effect: FIRE_RESISTANCE, level: 1}
+    click-items:
+      SUGAR:        {effect: SPEED, level: 3, duration: 10, energy: 20, cooldown: 10, target: TEAM}
+      IRON_INGOT:   {effect: DAMAGE_RESISTANCE, level: 3, duration: 5, energy: 40, cooldown: 10, target: TEAM}
+      GHAST_TEAR:   {effect: REGENERATION, level: 3, duration: 5, energy: 40, cooldown: 10, target: TEAM}
+      BLAZE_POWDER: {effect: INCREASE_DAMAGE, level: 2, duration: 5, energy: 45, cooldown: 10, target: TEAM}
+      FEATHER:      {effect: JUMP, level: 7, duration: 5, energy: 20, cooldown: 10, target: TEAM}
+      MAGMA_CREAM:  {effect: FIRE_RESISTANCE, level: 1, duration: 45, energy: 25, cooldown: 10, target: TEAM}
+      SPIDER_EYE:   {effect: WITHER, level: 2, duration: 5, energy: 35, cooldown: 10, target: ENEMY}
+
+  rogue:
+    armor: CHAINMAIL
+    passive:
+      - "SPEED:3"
+    click-items:
+      SUGAR:   {effect: SPEED, level: 4, duration: 8, cooldown: 30, target: SELF}
+      FEATHER: {effect: JUMP, level: 8, duration: 8, cooldown: 30, target: SELF}
+    backstab:
+      item: GOLD_SWORD
+      damage: 8.0             # en puntos de vida (8.0 = 4 corazones)
+      behind-dot: 0.35        # que tan "por la espalda" hay que pegar (-1 a 1)
+      return-delay-ticks: 60  # la espada se rompe y vuelve despues de este tiempo
+
+  archer:
+    armor: LEATHER
+    passive:
+      - "SPEED:2"
+      - "DAMAGE_RESISTANCE:1"
+    click-items:
+      SUGAR:   {effect: SPEED, level: 4, duration: 6, cooldown: 30, target: SELF}
+      FEATHER: {effect: JUMP, level: 5, duration: 6, cooldown: 30, target: SELF}
+    archer-tag:
+      duration: 10            # segundos marcado
+      multiplier: 1.25        # el marcado recibe 25% mas de dano
+
+# ---------------------------------------------------------------------
+#  STAFF  (permiso: staff.use ; los OPs siempre pueden)
+#  /staff     modo staff: hotbar con Vanish y Freeze
+#  /vanish    activa/desactiva vanish (los jugadores no te ven)
+#  /freeze <jugador>   congela / descongela
+#  /schat [mensaje]    chat de staff (sin mensaje: activa/desactiva el modo staff chat)
+# ---------------------------------------------------------------------
+staff:
+  mode-enabled-message: "&aModo staff &lACTIVADO&a."
+  mode-disabled-message: "&cModo staff &lDESACTIVADO&c."
+  chat-format: "&8[&cStaffChat&8] &c%player%&7: &f%message%"
+  # Item de vanish segun el estado
+  vanish-on:
+    material: INK_SACK
+    data: 10
+    name: "&aVanish: &lON &7(Click derecho)"
+  vanish-off:
+    material: INK_SACK
+    data: 8
+    name: "&cVanish: &lOFF &7(Click derecho)"
+
+# Jugadores congelados
+freeze:
+  discord: "http://discord.example.com"
+  time-limit-seconds: 300          # tiempo que se muestra para entrar al discord (%time%)
+  message-interval-seconds: 10     # cada cuanto se repite el mensaje
+  allowed-commands: [msg, r, reply, tell, w]
+  # Comando de consola al desconectarse estando congelado. Vacio = ninguno. Ej: "ban %player% Logout en freeze"
+  quit-command: ""
+  chat-format: "&8[&bFrozen&8] &f%player%&7: &f%message%"   # lo que escribe un congelado solo lo ve el staff
+  # Mensaje de congelado. Placeholders: %discord% %time% %player%. \u2588 es el caracter de bloque.
+  message:
+      - "&0\u2588\u2588\u2588\u2588&c\u2588&0\u2588\u2588\u2588\u2588"
+      - "&0\u2588\u2588\u2588&c\u2588&6\u2588&c\u2588&0\u2588\u2588\u2588  &c&l\u00a1Has sido congelado!"
+      - "&0\u2588\u2588&c\u2588&6\u2588&f\u2588&6\u2588&c\u2588&0\u2588\u2588  &eEntra a nuestro Discord:"
+      - "&0\u2588\u2588&c\u2588&6\u2588&f\u2588&6\u2588&c\u2588&0\u2588\u2588  &b%discord%"
+      - "&0\u2588&c\u2588&6\u2588\u2588&f\u2588&6\u2588\u2588&c\u2588&0\u2588  &7Tienes &c%time% &7para entrar"
+      - "&0\u2588&c\u2588&6\u2588\u2588\u2588\u2588\u2588&c\u2588&0\u2588"
+      - "&c\u2588&6\u2588\u2588\u2588&f\u2588&6\u2588\u2588\u2588&c\u2588"
+      - "&c\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588"
+  unfreeze-message:
+    - "&a&lFuiste descongelado. &7Gracias por tu paciencia."

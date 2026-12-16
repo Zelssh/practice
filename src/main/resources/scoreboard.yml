@@ -1,0 +1,114 @@
+# =====================================================================
+#  PRACTICE - scoreboard.yml
+#  Maximo 15 lineas. Cada linea se recorta a 32 caracteres (limite de 1.7/1.8).
+#  Recarga con /practice reload
+#
+#  Placeholders:
+#   %server%  nombre del servidor (config.yml)      %ip%     IP (config.yml)
+#   %online%  jugadores conectados                  %queued% jugadores en cola
+#   %playing% jugadores en matches                  %player% tu nombre
+#   %ping%    tu ping                               %wins% / %losses%
+#   %kit% %queue_type% %queue_time% %elo% %elo_range%     (en cola)
+#   %opponent% %duration% %team_alive% %enemy_alive% %team_size% (en match)
+#   %class% %energy% %energy_max%  (clase HCF y energia del Bard)
+#   %cd_<item>%  cooldown de un efecto del Bard/Rogue/Archer: "Listo" o segundos (ej. %cd_sugar%)
+#   %party_size% %party_leader%                      (si estas en party)
+# =====================================================================
+
+enabled: true
+update-ticks: 20
+
+# Titulo. Si es una lista, se anima ciclando cada 'title-interval' ticks.
+title:
+  - "&6&lMyServer"
+title-interval: 20
+
+# En el lobby
+lobby:
+  - "&7&m--------------"
+  - "&fJugadores: &6%online%"
+  - "&fEn cola: &6%queued%"
+  - "&fEn match: &6%playing%"
+  - ""
+  - "&6%ip%"
+
+# En el lobby, estando en una party
+party:
+  - "&7&m--------------"
+  - "&fJugadores: &6%online%"
+  - "&fParty: &d%party_size% &7(%party_leader%)"
+  - ""
+  - "&6%ip%"
+
+# Buscando match
+queue:
+  - "&7&m--------------"
+  - "&fJugadores: &6%online%"
+  - "&fCola: &6%queue_type%"
+  - "&fKit: &6%kit%"
+  - "&fTiempo: &6%queue_time%"
+  - "&fELO: &6%elo_range%"
+  - ""
+  - "&6%ip%"
+
+# En un match 1v1
+match-solo:
+  - "&7&m--------------"
+  - "&fJugadores: &6%online%"
+  - "&fRival: &c%opponent%"
+  - "&fKit: &6%kit%"
+  - "&fDuracion: &6%duration%"
+  - "&fPing: &a%ping%ms"
+  - ""
+  - "&6%ip%"
+
+# En un match de Boxing (1v1)
+match-boxing:
+  - "&7&m--------------"
+  - "&fJugadores: &6%online%"
+  - "&fRival: &c%opponent%"
+  - "&fTus golpes: &a%hits%"
+  - "&fSus golpes: &c%opp_hits%"
+  - "&fDuracion: &6%duration%"
+  - ""
+  - "&6%ip%"
+
+# Para quien juega con la clase BARD: energia y cooldown de cada efecto.
+# %cd_<ITEM>% muestra "Listo" o los segundos restantes (ej: %cd_sugar%, %cd_iron_ingot%, %cd_ghast_tear%...)
+match-bard:
+  - "&7&m--------------"
+  - "&fClase: &6Bard"
+  - "&fEnergia: &e%energy%&7/&e%energy_max%"
+  - "&fTeam: &a%team_alive%&7/&a%team_size%"
+  - ""
+  - "&fSugar: %cd_sugar%"
+  - "&fIron: %cd_iron_ingot%"
+  - "&fGhast: %cd_ghast_tear%"
+  - "&fBlaze: %cd_blaze_powder%"
+  - "&fFeather: %cd_feather%"
+  - "&fMagma: %cd_magma_cream%"
+  - "&fSpider: %cd_spider_eye%"
+  - ""
+  - "&6%ip%"
+
+# En un teamfight / 2v2 (varios jugadores)
+match-team:
+  - "&7&m--------------"
+  - "&fJugadores: &6%online%"
+  - "&fTu team: &a%team_alive%&7/&a%team_size%"
+  - "&fEnemigos: &c%enemy_alive%"
+  - "&fClase: &6%class%"
+  - "&fEnergia: &e%energy%"
+  - "&fDuracion: &6%duration%"
+  - ""
+  - "&6%ip%"
+
+# Espectando o muerto en un match
+spectator:
+  - "&7&m--------------"
+  - "&fJugadores: &6%online%"
+  - "&fKit: &6%kit%"
+  - "&fDuracion: &6%duration%"
+  - "&7Espectando"
+  - ""
+  - "&6%ip%"
